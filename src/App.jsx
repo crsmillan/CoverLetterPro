@@ -15,6 +15,22 @@ function App() {
   const [greeting, setGreeting] = useState("Dear Hiring Team,");
   const [letterBody, setLetterBody] = useState(initialLetterBody);
 
+  const WORD_LIMIT = 220;
+
+  const countWords = (text) => text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+
+  const handleLetterBodyChange = (text) => {
+    const words = text.trim() === '' ? [] : text.trim().split(/\s+/);
+    if (words.length <= WORD_LIMIT) {
+      setLetterBody(text);
+    } else {
+      // Truncate to word limit preserving paragraph structure
+      setLetterBody(text.split(/\s+/).slice(0, WORD_LIMIT).join(' '));
+    }
+  };
+
+  const wordCount = countWords(letterBody);
+
   const handlePrint = () => {
     window.print();
   };
@@ -51,7 +67,22 @@ function App() {
           <FieldInput label="Company Name" value={companyName} onChange={setCompanyName} />
           <FieldTextarea label="Company Address" value={companyAddress} onChange={setCompanyAddress} rows={3} />
           <FieldInput label="Greeting" value={greeting} onChange={setGreeting} />
-          <FieldTextarea label="Letter Body (From Gemini)" value={letterBody} onChange={setLetterBody} rows={14} />
+          <div className="flex flex-col gap-1.5">
+            <div className="flex justify-between items-center">
+              <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Letter Body (From Gemini)</label>
+              <span className="text-xs font-mono" style={{ color: wordCount >= WORD_LIMIT ? '#dc2626' : wordCount >= WORD_LIMIT * 0.9 ? '#f59e0b' : '#94a3b8' }}>
+                {wordCount} / {WORD_LIMIT} words
+              </span>
+            </div>
+            <textarea
+              className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none transition-all focus:border-orange-400 focus:ring-2 focus:ring-orange-100 resize-y"
+              value={letterBody}
+              onChange={(e) => handleLetterBodyChange(e.target.value)}
+              rows={14}
+              style={{ borderColor: wordCount >= WORD_LIMIT ? '#fca5a5' : undefined }}
+            />
+          </div>
+
         </div>
 
         {/* Action Buttons — Pinned at bottom */}
@@ -87,17 +118,17 @@ function App() {
 
             {/* ── Header ── */}
             <header
-              className="flex flex-col md:flex-row items-start md:items-center justify-between pb-8 mb-8 gap-6"
+              id="letter-header"
+              className="flex flex-row items-center justify-between pb-8 mb-8 gap-6"
               style={{ borderBottom: '1px solid rgba(236,91,19,0.2)' }}
             >
               <div className="flex items-center gap-5">
-                <div className="p-1 rounded-full border-2" style={{ backgroundColor: 'rgba(236,91,19,0.1)', borderColor: '#ec5b13' }}>
-                  <div
-                    className="rounded-full bg-cover bg-center"
-                    style={{
-                      width: '80px', height: '80px',
-                      backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuChIusTY38EA6WUwEYhYRkAe9mj36Ruo5ngr1mlh_24htc0JKGfi5y4jWZR7JNNSJMbI3bzIoORH-8oU4aZKqpaZxFW26E_IF5OTlMid02BYDWjvySZph0xYf4wpl379nk_RIvQddRGvlSYrA4heJZQOYQSmHJ_XKkygxatyGt09BqnXqf1wyUuONYNr1zeetRf2eOYtwvlxVqdAQQTaF3oG-xuRc1E1A0QxcJ5DDpaE-04_Cr8Vqg9DnvJegcQv3B2O_zxLw1iypNR')"
-                    }}
+                <div className="p-[3px] rounded-full border-2" style={{ backgroundColor: 'rgba(236,91,19,0.1)', borderColor: '#ec5b13' }}>
+                  <img
+                    id="avatar-img"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuChIusTY38EA6WUwEYhYRkAe9mj36Ruo5ngr1mlh_24htc0JKGfi5y4jWZR7JNNSJMbI3bzIoORH-8oU4aZKqpaZxFW26E_IF5OTlMid02BYDWjvySZph0xYf4wpl379nk_RIvQddRGvlSYrA4heJZQOYQSmHJ_XKkygxatyGt09BqnXqf1wyUuONYNr1zeetRf2eOYtwvlxVqdAQQTaF3oG-xuRc1E1A0QxcJ5DDpaE-04_Cr8Vqg9DnvJegcQv3B2O_zxLw1iypNR"
+                    alt="Avatar"
+                    style={{ width: '80px', height: '80px', borderRadius: '50%', objectFit: 'cover', display: 'block' }}
                   />
                 </div>
                 <div>
@@ -113,7 +144,7 @@ function App() {
                   </div>
                 </div>
               </div>
-              <div className="flex flex-col gap-1 text-slate-600" style={{ fontFamily: "'Public Sans', sans-serif", fontSize: '12px' }}>
+              <div id="contact-block" className="flex flex-col gap-1 text-slate-600" style={{ fontFamily: "'Courier New', Courier, monospace", fontSize: '11.5px' }}>
                 <div className="flex items-center gap-2 justify-end">
                   <span>hola.cesarmillan@gmail.com</span>
                   <span className="material-symbols-outlined" style={{ color: '#ec5b13', fontSize: '16px' }}>mail</span>

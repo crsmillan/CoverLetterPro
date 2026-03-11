@@ -25,6 +25,13 @@ body {
     margin: 0;
   }
 
+  /* Preserve colors and background-images */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
   body {
     background: white !important;
   }
@@ -37,14 +44,42 @@ body {
     padding: 0 !important;
     overflow: visible !important;
     height: auto !important;
+    display: block !important;
   }
 
   #preview-container {
     max-width: 100% !important;
     width: 100% !important;
+    min-height: 100vh !important;
     box-shadow: none !important;
     border: none !important;
     border-radius: 0 !important;
     background: white !important;
+  }
+
+  /* Force the header to always stay horizontal when printing */
+  #letter-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+  }
+
+  /* Ensure the avatar image shows */
+  #avatar-img {
+    display: block !important;
+    width: 80px !important;
+    height: 80px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+  }
+
+  /* Ensure the contact block stays aligned to the right */
+  #contact-block {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    text-align: right !important;
   }
 }
