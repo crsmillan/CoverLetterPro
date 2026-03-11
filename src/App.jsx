@@ -23,165 +23,191 @@ function App() {
   const options = { day: 'numeric', month: 'long', year: 'numeric' };
   const formattedDate = currentDate.toLocaleDateString('en-GB', options).toUpperCase();
 
-  // Format body text respecting line breaks for paragraphs
+  // Format body text respecting double-newline paragraph breaks
   const paragraphs = letterBody.split('\n\n').map((para, index) => (
-    <p key={index} className="mb-6">{para}</p>
+    <p key={index}>{para}</p>
   ));
 
   return (
-    <div className="flex min-h-screen bg-slate-200 w-full overflow-hidden font-display text-slate-900">
+    <div className="flex min-h-screen bg-slate-200 w-full font-[\'Public_Sans\',sans-serif] text-slate-900">
 
-      {/* EDITOR SIDEBAR */}
-      <aside id="editor-sidebar" className="w-[400px] bg-white border-r border-slate-300 shadow-xl flex flex-col h-screen overflow-y-auto shrink-0 z-10">
-        <div className="p-6 border-b border-slate-200 sticky top-0 bg-white/90 backdrop-blur z-20">
-          <h2 className="text-xl font-bold flex items-center gap-2 text-primary">
+      {/* ═══ EDITOR SIDEBAR ═══ */}
+      <aside
+        id="editor-sidebar"
+        className="w-[380px] shrink-0 bg-white border-r border-slate-300 shadow-xl flex flex-col h-screen overflow-y-auto z-10"
+      >
+        {/* Header */}
+        <div className="p-6 border-b border-slate-200 sticky top-0 bg-white/95 backdrop-blur z-20">
+          <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: '#ec5b13' }}>
             <span className="material-symbols-outlined">edit_document</span>
             CoverLetterPro
           </h2>
           <p className="text-sm text-slate-500 mt-1">Fill the details to generate your letter.</p>
         </div>
 
-        <div className="p-6 flex flex-col gap-5">
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Hiring Team / Contact</label>
-            <input
-              type="text"
-              className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
-              value={hiringTeam}
-              onChange={(e) => setHiringTeam(e.target.value)}
-            />
-          </div>
+        {/* Form Fields */}
+        <div className="p-6 flex flex-col gap-5 flex-1">
+          <FieldInput label="Hiring Team / Contact" value={hiringTeam} onChange={setHiringTeam} />
+          <FieldInput label="Company Name" value={companyName} onChange={setCompanyName} />
+          <FieldTextarea label="Company Address" value={companyAddress} onChange={setCompanyAddress} rows={3} />
+          <FieldInput label="Greeting" value={greeting} onChange={setGreeting} />
+          <FieldTextarea label="Letter Body (From Gemini)" value={letterBody} onChange={setLetterBody} rows={14} />
+        </div>
 
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Company Name</label>
-            <input
-              type="text"
-              className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
-              value={companyName}
-              onChange={(e) => setCompanyName(e.target.value)}
-            />
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Company Address</label>
-            <textarea
-              className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all resize-none h-20"
-              value={companyAddress}
-              onChange={(e) => setCompanyAddress(e.target.value)}
-            />
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Greeting</label>
-            <input
-              type="text"
-              className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
-              value={greeting}
-              onChange={(e) => setGreeting(e.target.value)}
-            />
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Letter Body (From Gemini)</label>
-            <textarea
-              className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all resize-y min-h-[300px]"
-              value={letterBody}
-              onChange={(e) => setLetterBody(e.target.value)}
-            />
-          </div>
+        {/* Action Buttons — Pinned at bottom */}
+        <div className="p-6 border-t border-slate-200 flex flex-col gap-3 sticky bottom-0 bg-white/95 backdrop-blur">
+          <button
+            onClick={handlePrint}
+            className="flex items-center justify-center gap-2 w-full rounded-xl text-white px-6 py-3 text-sm font-bold shadow-lg transition-all hover:brightness-110 cursor-pointer"
+            style={{ backgroundColor: '#ec5b13', boxShadow: '0 4px 24px -4px rgba(236,91,19,0.35)' }}
+          >
+            <span className="material-symbols-outlined text-xl">download</span>
+            Download PDF
+          </button>
+          <button
+            className="flex items-center justify-center gap-2 w-full rounded-xl px-6 py-3 text-sm font-bold border transition-all hover:bg-orange-50 cursor-pointer"
+            style={{ color: '#ec5b13', borderColor: 'rgba(236,91,19,0.25)', backgroundColor: 'rgba(236,91,19,0.05)' }}
+          >
+            <span className="material-symbols-outlined text-xl">share</span>
+            Share Profile
+          </button>
         </div>
       </aside>
 
-      {/* LIVE PREVIEW CANVAS */}
-      <main className="flex-1 overflow-y-auto h-screen flex justify-center py-12 px-8 relative">
+      {/* ═══ LIVE PREVIEW CANVAS ═══ */}
+      <main className="flex-1 overflow-y-auto h-screen flex justify-center py-12 px-8">
 
-        {/* The PDF Document visual container */}
-        <div id="preview-container" className="bg-background-light w-full max-w-[800px] min-h-[1056px] layout-preview rounded-md relative text-slate-900 border border-slate-300">
+        {/* A4 Document — grows freely with content, min-height = A4 */}
+        <div
+          id="preview-container"
+          className="bg-[#f8f6f6] w-full max-w-[794px] self-start rounded-md border border-slate-300 text-slate-900"
+          style={{ boxShadow: '0 12px 48px -8px rgba(0,0,0,0.12)', fontFamily: "'Public Sans', sans-serif", minHeight: '1123px' }}
+        >
+          <div className="px-14 py-12 flex flex-col justify-between" style={{ minHeight: '1123px' }}>
 
-          <div className="w-full px-6 lg:px-10 py-12 h-full flex flex-col">
-            <header className="flex flex-col md:flex-row items-start md:items-center justify-between border-b border-primary/20 pb-8 mb-10 gap-6">
+            {/* ── Header ── */}
+            <header
+              className="flex flex-col md:flex-row items-start md:items-center justify-between pb-8 mb-8 gap-6"
+              style={{ borderBottom: '1px solid rgba(236,91,19,0.2)' }}
+            >
               <div className="flex items-center gap-5">
-                <div className="bg-primary/10 p-1 rounded-full border-2 border-primary">
+                <div className="p-1 rounded-full border-2" style={{ backgroundColor: 'rgba(236,91,19,0.1)', borderColor: '#ec5b13' }}>
                   <div
-                    className="size-20 rounded-full bg-cover bg-center"
-                    style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuChIusTY38EA6WUwEYhYRkAe9mj36Ruo5ngr1mlh_24htc0JKGfi5y4jWZR7JNNSJMbI3bzIoORH-8oU4aZKqpaZxFW26E_IF5OTlMid02BYDWjvySZph0xYf4wpl379nk_RIvQddRGvlSYrA4heJZQOYQSmHJ_XKkygxatyGt09BqnXqf1wyUuONYNr1zeetRf2eOYtwvlxVqdAQQTaF3oG-xuRc1E1A0QxcJ5DDpaE-04_Cr8Vqg9DnvJegcQv3B2O_zxLw1iypNR')" }}
-                  ></div>
+                    className="rounded-full bg-cover bg-center"
+                    style={{
+                      width: '80px', height: '80px',
+                      backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuChIusTY38EA6WUwEYhYRkAe9mj36Ruo5ngr1mlh_24htc0JKGfi5y4jWZR7JNNSJMbI3bzIoORH-8oU4aZKqpaZxFW26E_IF5OTlMid02BYDWjvySZph0xYf4wpl379nk_RIvQddRGvlSYrA4heJZQOYQSmHJ_XKkygxatyGt09BqnXqf1wyUuONYNr1zeetRf2eOYtwvlxVqdAQQTaF3oG-xuRc1E1A0QxcJ5DDpaE-04_Cr8Vqg9DnvJegcQv3B2O_zxLw1iypNR')"
+                    }}
+                  />
                 </div>
                 <div>
-                  <h1 className="text-3xl font-bold tracking-tight text-slate-900">Cesar Millan</h1>
+                  <h1 className="text-3xl font-bold tracking-tight text-slate-900" style={{ fontSize: '1.625rem', fontFamily: "'Public Sans', sans-serif" }}>
+                    César Millán
+                  </h1>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-primary font-mono text-sm uppercase tracking-wider font-semibold">Software Engineer</span>
+                    <span className="text-sm uppercase tracking-wider font-semibold" style={{ color: '#ec5b13', fontFamily: 'monospace' }}>
+                      Software Engineer
+                    </span>
                     <span className="h-1.5 w-1.5 rounded-full bg-green-500"></span>
-                    <span className="text-xs text-slate-500 font-mono">AVAILABLE</span>
+                    <span className="text-xs text-slate-500" style={{ fontFamily: 'monospace' }}>AVAILABLE</span>
                   </div>
                 </div>
               </div>
-              <div className="flex flex-col gap-2 text-sm text-slate-600 font-mono">
+              <div className="flex flex-col gap-1 text-slate-600" style={{ fontFamily: "'Public Sans', sans-serif", fontSize: '12px' }}>
                 <div className="flex items-center gap-2 justify-end">
-                  <span>cesar.millan@email.com</span>
-                  <span className="material-symbols-outlined text-primary text-lg">mail</span>
+                  <span>hola.cesarmillan@gmail.com</span>
+                  <span className="material-symbols-outlined" style={{ color: '#ec5b13', fontSize: '16px' }}>mail</span>
                 </div>
                 <div className="flex items-center gap-2 justify-end">
-                  <span>+1 (555) 123-4567</span>
-                  <span className="material-symbols-outlined text-primary text-lg">call</span>
+                  <span>+52 (477) 732 2702</span>
+                  <span className="material-symbols-outlined" style={{ color: '#ec5b13', fontSize: '16px' }}>call</span>
                 </div>
                 <div className="flex items-center gap-2 justify-end">
                   <span>linkedin.com/in/cesarmillan</span>
-                  <span className="material-symbols-outlined text-primary text-lg">link</span>
+                  <span className="material-symbols-outlined" style={{ color: '#ec5b13', fontSize: '16px' }}>link</span>
                 </div>
               </div>
             </header>
 
-            <div className="flex flex-col gap-8 flex-1">
-              <div className="flex flex-col gap-1">
-                <p className="text-primary font-mono text-xs uppercase font-bold tracking-widest mb-2">
-                  <span style={{ fontSize: "0.75rem", letterSpacing: "0.1em" }}>{formattedDate}</span>
-                </p>
-                <div className="text-slate-600">
-                  <p className="font-bold text-slate-900">{hiringTeam}</p>
-                  <p>{companyName}</p>
-                  {companyAddress.split('\n').map((line, i) => <p key={i}>{line}</p>)}
-                </div>
-              </div>
-
-              <div className="mt-4">
-                <h2 className="text-xl font-bold mb-6">{greeting}</h2>
-                <div className="space-y-6 text-slate-800 leading-relaxed text-lg">
-                  {paragraphs}
-                </div>
-              </div>
-
-              <div className="mt-12 pt-8 border-t border-primary/10">
-                <p className="text-slate-600 italic">Sincerely,</p>
-                <div className="mt-4">
-                  <p className="text-2xl font-bold tracking-tight text-slate-900">Cesar Millan</p>
-                  <div className="flex items-center gap-4 mt-4 no-print">
-                    <button
-                      onClick={handlePrint}
-                      className="flex items-center justify-center rounded-xl bg-primary text-white px-6 py-2.5 text-sm font-bold shadow-lg shadow-primary/20 hover:brightness-110 transition-all cursor-pointer"
-                    >
-                      <span className="material-symbols-outlined mr-2">download</span>
-                      Download PDF
-                    </button>
-                    <button className="flex items-center justify-center rounded-xl bg-primary/10 text-primary px-6 py-2.5 text-sm font-bold border border-primary/20 hover:bg-primary/20 transition-all cursor-pointer">
-                      <span className="material-symbols-outlined mr-2">share</span>
-                      Share Profile
-                    </button>
-                  </div>
-                </div>
+            {/* ── Address Block ── */}
+            <div className="mb-6">
+              <p className="uppercase font-bold tracking-widest mb-2" style={{ color: '#ec5b13', fontFamily: "'Public Sans', sans-serif", fontSize: '11px' }}>
+                {formattedDate}
+              </p>
+              <div style={{ fontFamily: "'Public Sans', sans-serif", fontSize: '12px', lineHeight: '1.6', color: '#475569' }}>
+                <p className="font-bold" style={{ color: '#0f172a', fontSize: '12px' }}>{hiringTeam}</p>
+                <p>{companyName}</p>
+                {companyAddress.split('\n').map((line, i) => <p key={i}>{line}</p>)}
               </div>
             </div>
 
-            <footer className="mt-auto pt-10 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-400 font-mono uppercase tracking-[0.2em]">
-              <div>© {currentDate.getFullYear()}&nbsp;<span style={{ letterSpacing: "0.2em" }}>Cesar Millan // System-ID: CM-88-ALPHA</span></div>
-              <div className="flex gap-4">
-                <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-primary/40"></span> ENCRYPTED</span>
-                <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-primary/40"></span> VERIFIED</span>
+            {/* ── Letter Body (grows — pushes closing to bottom) ── */}
+            <div className="flex-1 mb-0">
+              <h2 className="font-bold mb-5 text-slate-900" style={{ fontSize: '16px' }}>{greeting}</h2>
+              <div className="flex flex-col text-slate-800" style={{ fontSize: '14px', lineHeight: '1.75', gap: '1rem' }}>
+                {paragraphs}
               </div>
-            </footer>
+            </div>
+
+            {/* ── Closing + Footer — anchored to bottom ── */}
+            <div>
+              <div className="pt-8">
+                <p className="text-slate-500 italic mb-4" style={{ fontSize: '14px' }}>Sincerely,</p>
+                <p className="font-bold tracking-tight text-slate-900" style={{ fontSize: '16px' }}>César Millán</p>
+              </div>
+
+              <footer
+                className="mt-8 pt-5 flex justify-between items-center"
+                style={{ borderTop: '1px solid #e2e8f0', fontSize: '10px', color: '#94a3b8', fontFamily: "'Courier New', Courier, monospace", textTransform: 'uppercase', letterSpacing: '0.2em' }}
+              >
+                <div>© {currentDate.getFullYear()}&nbsp;
+                  <span style={{ letterSpacing: '0.2em' }}>César Millán // System-ID: CM-88-ALPHA</span>
+                </div>
+                <div className="flex gap-4">
+                  <span className="flex items-center gap-1">
+                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: 'rgba(236,91,19,0.4)' }}></span>
+                    ENCRYPTED
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: 'rgba(236,91,19,0.4)' }}></span>
+                    VERIFIED
+                  </span>
+                </div>
+              </footer>
+            </div>
+
           </div>
         </div>
       </main>
+    </div>
+  )
+}
+
+// ── Reusable Field components ──
+function FieldInput({ label, value, onChange }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">{label}</label>
+      <input
+        type="text"
+        className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none transition-all focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      />
+    </div>
+  )
+}
+
+function FieldTextarea({ label, value, onChange, rows = 4 }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">{label}</label>
+      <textarea
+        className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none transition-all focus:border-orange-400 focus:ring-2 focus:ring-orange-100 resize-y"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        rows={rows}
+      />
     </div>
   )
 }
