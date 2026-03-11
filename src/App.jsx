@@ -15,7 +15,7 @@ function App() {
   const [greeting, setGreeting] = useState("Dear Hiring Team,");
   const [letterBody, setLetterBody] = useState(initialLetterBody);
 
-  const WORD_LIMIT = 220;
+  const WORD_LIMIT = 280;
 
   const countWords = (text) => text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
 
@@ -95,13 +95,6 @@ function App() {
             <span className="material-symbols-outlined text-xl">download</span>
             Download PDF
           </button>
-          <button
-            className="flex items-center justify-center gap-2 w-full rounded-xl px-6 py-3 text-sm font-bold border transition-all hover:bg-orange-50 cursor-pointer"
-            style={{ color: '#ec5b13', borderColor: 'rgba(236,91,19,0.25)', backgroundColor: 'rgba(236,91,19,0.05)' }}
-          >
-            <span className="material-symbols-outlined text-xl">share</span>
-            Share Profile
-          </button>
         </div>
       </aside>
 
@@ -123,14 +116,14 @@ function App() {
               style={{ borderBottom: '1px solid rgba(236,91,19,0.2)' }}
             >
               <div className="flex items-center gap-5">
-                <div className="p-[3px] rounded-full border-2" style={{ backgroundColor: 'rgba(236,91,19,0.1)', borderColor: '#ec5b13' }}>
+                {/* <div className="p-[3px] rounded-full border-2" style={{ backgroundColor: 'rgba(236,91,19,0.1)', borderColor: '#ec5b13' }}>
                   <img
                     id="avatar-img"
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuChIusTY38EA6WUwEYhYRkAe9mj36Ruo5ngr1mlh_24htc0JKGfi5y4jWZR7JNNSJMbI3bzIoORH-8oU4aZKqpaZxFW26E_IF5OTlMid02BYDWjvySZph0xYf4wpl379nk_RIvQddRGvlSYrA4heJZQOYQSmHJ_XKkygxatyGt09BqnXqf1wyUuONYNr1zeetRf2eOYtwvlxVqdAQQTaF3oG-xuRc1E1A0QxcJ5DDpaE-04_Cr8Vqg9DnvJegcQv3B2O_zxLw1iypNR"
                     alt="Avatar"
                     style={{ width: '80px', height: '80px', borderRadius: '50%', objectFit: 'cover', display: 'block' }}
                   />
-                </div>
+                </div> */}
                 <div>
                   <h1 className="text-3xl font-bold tracking-tight text-slate-900" style={{ fontSize: '1.625rem', fontFamily: "'Public Sans', sans-serif" }}>
                     César Millán
@@ -144,7 +137,7 @@ function App() {
                   </div>
                 </div>
               </div>
-              <div id="contact-block" className="flex flex-col gap-1 text-slate-600" style={{ fontFamily: "'Courier New', Courier, monospace", fontSize: '11.5px' }}>
+              <div id="contact-block" className="flex flex-col gap-1 text-slate-600" style={{ fontFamily: "'Public Sans', sans-serif", fontSize: '11.5px' }}>
                 <div className="flex items-center gap-2 justify-end">
                   <span>hola.cesarmillan@gmail.com</span>
                   <span className="material-symbols-outlined" style={{ color: '#ec5b13', fontSize: '16px' }}>mail</span>
